@@ -1,0 +1,3 @@
+cryptography>=42,<52
+
+''' install cryptography library - version 42 or newer - don't install version 52 or newer '''
