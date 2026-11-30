@@ -107,7 +107,7 @@ def decrypt_file(source: str | Path, destination:str | Path, password: str ) -> 
     destination = Path(destination)
     _check_distinct_paths(source, destination)
 
-    payload = _read_limited(souce, MAX_PLAINTEXT_SIZE + HEADER_SIZE + TAG_SIZE)
+    payload = _read_limited(source, MAX_PLAINTEXT_SIZE + HEADER_SIZE + TAG_SIZE)
 
     if len(payload) < HEADER_SIZE + TAG_SIZE or payload[:len(MAGIC)] != MAGIC:
         raise FileCryptoError(
@@ -116,7 +116,7 @@ def decrypt_file(source: str | Path, destination:str | Path, password: str ) -> 
 
     header = payload[:HEADER_SIZE]
     salt = header [len(MAGIC):len(MAGIC) + SALT_SIZE]
-    nonce = header[len(MAGIC) + SALT_SIZE]
+    nonce = header[len(MAGIC) + SALT_SIZE:]
     ciphertext_and_tag = payload[HEADER_SIZE:]
     key = _derive_key(password, salt)
 
